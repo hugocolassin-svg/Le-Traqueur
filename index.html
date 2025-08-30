@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Traqueur</title>
+  <style>
+    body {
+      background-color: black;
+      color: red;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 2.5em;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    #countdown {
+      font-size: 2em;
+      margin-top: 20px;
+    }
+    .terminal {
+      border: 2px solid red;
+      padding: 20px;
+      margin-top: 30px;
+      text-align: left;
+      height: 220px;
+      overflow-y: auto;
+      font-size: 1em;
+      background: #111;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚠ Le système a détecté votre présence ⚠</h1>
+  <div id="countdown"></div>
+  <div class="terminal" id="terminal"></div>
+
+  <script>
+    // Chrono jusqu'au 25 octobre 2025 à 19h30
+    var targetDate = new Date("Oct 25, 2025 19:30:00").getTime();
+    var countdownElement = document.getElementById("countdown");
+
+    setInterval(function() {
+      var now = new Date().getTime();
+      var distance = targetDate - now;
+      if (distance < 0) {
+        countdownElement.innerHTML = "🔓 Déverrouillage en cours...";
+      } else {
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        countdownElement.innerHTML = days + "j " + hours + "h "
+          + minutes + "m " + seconds + "s ";
+      }
+    }, 1000);
+
+    // Effet hacking
+    var terminal = document.getElementById("terminal");
+    var lines = [
+      ">> Connexion au serveur...",
+      ">> Accès non autorisé détecté...",
+      ">> Récupération des données système...",
+      ">> Localisation GPS en cours...",
+      ">> Adresse IP capturée...",
+      ">> Analyse comportementale en cours...",
+      ">> Fuite de données critique détectée..."
+    ];
+    var i = 0;
+    function addLine() {
+      if (i < lines.length) {
+        var p = document.createElement("p");
+        p.textContent = lines[i];
+        terminal.appendChild(p);
+        terminal.scrollTop = terminal.scrollHeight;
+        i++;
+        setTimeout(addLine, 2000);
+      }
+    }
+    addLine();
+  </script>
+
+  <!-- Son d'alarme -->
+  <audio autoplay loop>
+    <source src="https://www.soundjay.com/button/beep-07.mp3" type="audio/mpeg">
+  </audio>
+</body>
+</html>
